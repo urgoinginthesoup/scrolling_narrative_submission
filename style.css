@@ -1,0 +1,209 @@
+/* THE SONG OF EIRENE — complete stylesheet */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #211e19;
+}
+
+body {
+    margin: 0;
+    background: #211e19;
+    color: #e8dfcf;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+.intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.subtitle,
+.chapter-number,
+.next-chapter {
+    color: #c5a66b;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+
+.intro .subtitle {
+    max-width: 760px;
+}
+
+h1 {
+    margin: 16px 0;
+    color: #d7bd85;
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+.intro-text {
+    max-width: 620px;
+    font-size: 1.15rem;
+}
+
+.scroll-indicator {
+    margin-top: 70px;
+    color: #c5a66b;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+.scroll-indicator span {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.5rem;
+}
+
+.chapter {
+    width: 100%;
+    padding: 55px 20px 100px;
+}
+
+.chapter-number {
+    margin: 0 auto 100px;
+    text-align: center;
+}
+
+.story,
+.ending {
+    width: min(750px, 100%);
+    margin: 0 auto 145px;
+    text-align: center;
+}
+
+.story h2,
+.ending h2 {
+    margin: 0 0 35px;
+    color: #d7bd85;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.story p,
+.ending p {
+    margin: 28px auto;
+    font-size: 1.05rem;
+    white-space: normal;
+}
+
+.image-placeholder {
+    position: relative;
+    width: min(750px, 100%);
+    height: 350px;
+    margin: 38px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #302b23;
+    border: 1px solid rgba(197, 166, 107, 0.35);
+    color: #a99a7c;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+}
+
+.image-placeholder img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.divider {
+    width: 90px;
+    height: 1px;
+    margin: 55px auto;
+    background: #c5a66b;
+}
+
+.ending h3 {
+    color: #d7bd85;
+    font-size: 2rem;
+    font-weight: normal;
+    letter-spacing: 0.18em;
+}
+
+.final-line {
+    color: #c5a66b;
+    font-style: italic;
+}
+
+footer {
+    padding: 35px 20px;
+    border-top: 1px solid rgba(197, 166, 107, 0.2);
+    color: #c5a66b;
+    text-align: center;
+    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+}
+
+/* Every item with .reveal (including each photo) uses the same animation. */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    will-change: opacity, transform;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Slight stagger for consecutive standalone photos. */
+.image-placeholder.reveal {
+    transition-delay: 0s;
+}
+
+@media (max-width: 600px) {
+    .chapter {
+        padding: 40px 18px 70px;
+    }
+
+    .chapter-number {
+        margin-bottom: 70px;
+    }
+
+    .story,
+    .ending {
+        margin-bottom: 105px;
+    }
+
+    .image-placeholder {
+        height: 220px;
+        margin: 28px auto;
+    }
+
+    .story p,
+    .ending p {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal.active {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
